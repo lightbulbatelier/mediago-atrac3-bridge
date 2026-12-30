@@ -23,7 +23,7 @@ jobs:
         run: |
           if not exist bin mkdir bin
           cl /nologo /O2 /EHsc /MD /LD native\aa3_psp_plug.cpp /Fe:bin\aa3_psp_plug.dll /Fo:bin\ /link /DEF:native\aa3_psp_plug.def /IMPLIB:bin\aa3_psp_plug.lib
-          cl /nologo /O2 /EHsc /MD native\aa3_mux_psp.cpp /Fe:bin\aa3_mux_psp.exe /Fo:bin\
+          cl /nologo /O2 /EHsc /MD native\aa3_mux_psp.cpp bin\aa3_psp_plug.lib /Fe:bin\aa3_mux_psp.exe /Fo:bin\
           if not exist bin\aa3_psp_plug.dll exit /b 1
           if not exist bin\aa3_mux_psp.exe exit /b 1
 
