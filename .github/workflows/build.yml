@@ -1,0 +1,40 @@
+name: Build Native x86 Addon
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-x86:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC x86 Developer Command Prompt
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+
+      - name: Run build_native_x86.bat
+        shell: cmd
+        run: |
+          build_native_x86.bat < nul
+
+      - name: Upload Compiled Binaries & Package
+        uses: actions/upload-artifact@v4
+        with:
+          name: MediaGo-PSP-AA3-Native-Addon-x86
+          path: |
+            **/*.dll
+            **/*.exe
+            mediago_plugin/**
+            bin/**
+            *.ps1
+            *.bat
+            *.reg
+            *.py
+            *.json
+            README.md
