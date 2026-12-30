@@ -18,20 +18,24 @@ jobs:
         with:
           arch: x86
 
-      - name: Run build_native_x86.bat
+      - name: Compile x86 binaries directly with cl.exe
         shell: cmd
         run: |
-          build_native_x86.bat < nul
+          if not exist bin mkdir bin
+          cl /nologo /O2 /EHsc /MD /LD native\aa3_psp_plug.cpp /Fe:bin\aa3_psp_plug.dll /Fo:bin\ /link /DEF:native\aa3_psp_plug.def /IMPLIB:bin\aa3_psp_plug.lib
+          cl /nologo /O2 /EHsc /MD native\aa3_mux_psp.cpp /Fe:bin\aa3_mux_psp.exe /Fo:bin\
+          if not exist bin\aa3_psp_plug.dll exit /b 1
+          if not exist bin\aa3_mux_psp.exe exit /b 1
 
       - name: Upload Compiled Binaries & Package
         uses: actions/upload-artifact@v4
         with:
           name: MediaGo-PSP-AA3-Native-Addon-x86
           path: |
-            **/*.dll
-            **/*.exe
+            bin/aa3_psp_plug.dll
+            bin/aa3_mux_psp.exe
             mediago_plugin/**
-            bin/**
+            bin/*.txt
             *.ps1
             *.bat
             *.reg
