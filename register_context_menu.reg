@@ -1,0 +1,19 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.mp3\shell\MediaGoAA3]
+@="Convert to PSP AA3 (Media Go)"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.mp3\shell\MediaGoAA3\command]
+@="powershell.exe -ExecutionPolicy Bypass -File \"%~dp0MediaGoAtracAddon.ps1\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.flac\shell\MediaGoAA3]
+@="Convert to PSP AA3 (Media Go)"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.flac\shell\MediaGoAA3\command]
+@="powershell.exe -ExecutionPolicy Bypass -File \"%~dp0MediaGoAtracAddon.ps1\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.wav\shell\MediaGoAA3]
+@="Convert to PSP AA3 (Media Go)"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.wav\shell\MediaGoAA3\command]
+@="powershell.exe -ExecutionPolicy Bypass -File \"%~dp0MediaGoAtracAddon.ps1\" \"%1\""

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  TEMPLATE ONLY — Sony Creative Software / Media Go FileIO Plug-Ins Manifest (.fio2007-config)
+  Target location: C:\Program Files (x86)\Sony\Media Go\FileIO Plug-Ins\aa3_psp_plug\aa3_psp_plug.fio2007-config
+
+  IMPORTANT: Media Go 3.2 uses Sony's private SfFileIO loader. Before dropping this into
+  Media Go's FileIO Plug-Ins folder, run probe_mediago_fileio.ps1 to inspect an existing
+  audio .fio2007-config from your installed build and match its exact XML schema tags
+  and exported factory symbol names.
+-->
+<fio2007-config>
+  <plugin name="aa3_psp_plug" dll="aa3_psp_plug.dll" architecture="x86" />
+  <formats>
+    <format id="psp_aa3" extension=".aa3" mime="audio/x-sony-oma" mode="read-write" />
+    <format id="psp_oma" extension=".oma" mime="audio/x-sony-oma" mode="read-write" />
+  </formats>
+  <encoder-bridge executable="psp_at3tool.exe" default-bitrate="128" container="aa3" />
+</fio2007-config>

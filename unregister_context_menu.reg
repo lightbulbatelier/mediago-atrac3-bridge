@@ -1,0 +1,5 @@
+Windows Registry Editor Version 5.00
+
+[-HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.mp3\shell\MediaGoAA3]
+[-HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.flac\shell\MediaGoAA3]
+[-HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.wav\shell\MediaGoAA3]

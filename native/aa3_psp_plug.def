@@ -1,0 +1,5 @@
+LIBRARY aa3_psp_plug
+EXPORTS
+    MediaGoAA3_GetApiVersion    @1
+    MediaGoAA3_RemuxAt3ToAa3W   @2
+    MediaGoAA3_EncodeWavToAa3W  @3
